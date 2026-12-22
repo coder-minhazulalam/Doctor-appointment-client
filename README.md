@@ -60,3 +60,17 @@ npm run lint
 ## Related Project
 
 Run the Express API from `../medicare-connect-server` before testing authenticated dashboard workflows.
+# MediCare Connect Client
+
+Next.js frontend for the Doctor Appointment Management System.
+
+## Local setup
+
+```bash
+npm install
+copy .env.example .env.local
+npm run dev
+```
+
+Set `NEXT_PUBLIC_API_URL` to the backend API URL. Public browser variables may be
+visible in the client bundle; never place private keys in `NEXT_PUBLIC_*` values.
