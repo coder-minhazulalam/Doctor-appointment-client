@@ -1,6 +1,4 @@
-import type { Config } from "tailwindcss";
-
-const config: Config = {
+const config = {
   darkMode: ['selector', '[data-theme="medicaredark"]'],
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",

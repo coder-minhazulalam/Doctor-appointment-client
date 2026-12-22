@@ -181,42 +181,41 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-4 space-y-1">
-          {navLinks.map(link => {
-            const active = isActive(link.href)
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2 rounded-lg text-sm font-medium ${
-                  active
-                    ? 'text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 font-semibold'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900'
-                }`}
-              >
-                {link.label}
-              </Link>
-            )
-          })}
-          {!user && (
-            <div className="pt-2 mt-2 border-t border-slate-100 dark:border-slate-800 flex gap-2">
-              <Link
-                href="/auth/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200"
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/auth/register"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-sm font-semibold text-white"
-              >
-                Register
-              </Link>
-            </div>
-          )}
+        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setMobileMenuOpen(false)}
+            className="absolute inset-0 h-full w-full bg-slate-950/30 backdrop-blur-[2px]"
+          />
+          <div className="absolute inset-x-0 bottom-0 rounded-t-[2rem] border border-white/60 bg-white/75 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-20px_60px_-25px_rgba(15,23,42,0.45)] backdrop-blur-2xl dark:border-slate-700/60 dark:bg-slate-900/80">
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-300/80 dark:bg-slate-600" />
+            <nav className="space-y-1">
+              {navLinks.map(link => {
+                const active = isActive(link.href)
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex min-h-12 items-center rounded-xl px-3 text-sm font-semibold transition-colors ${
+                      active
+                        ? 'bg-teal-50/90 text-teal-800 dark:bg-teal-950/70 dark:text-teal-200'
+                        : 'text-slate-700 hover:bg-white/70 dark:text-slate-200 dark:hover:bg-slate-800/70'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              })}
+            </nav>
+            {!user && (
+              <div className="mt-3 flex gap-2 border-t border-slate-200/70 pt-3 dark:border-slate-700/70">
+                <Link href="/auth/login" onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 flex-1 items-center justify-center rounded-xl border border-slate-200 bg-white/70 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200">Sign In</Link>
+                <Link href="/auth/register" onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-teal-700 text-sm font-semibold text-white shadow-sm shadow-teal-700/20">Register</Link>
+              </div>
+            )}
+          </div>
         </div>
       )}
     </header>

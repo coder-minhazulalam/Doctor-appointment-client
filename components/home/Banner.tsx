@@ -2,19 +2,15 @@
 
 import { motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
-import Image from 'next/image'
-import { CalendarCheck, Star, ShieldCheck, Clock, ArrowRight, Stethoscope } from '@phosphor-icons/react/dist/ssr'
+import { CalendarCheck, Star, ShieldCheck, Clock, ArrowRight, Stethoscope, MagnifyingGlass, MapPin } from '@phosphor-icons/react/dist/ssr'
 
 export default function Banner() {
   const reduce = useReducedMotion()
 
   return (
-    <section className="relative overflow-hidden pt-8 pb-16 lg:py-20 bg-gradient-to-b from-teal-50/40 via-white to-slate-50/50 dark:from-slate-950 dark:via-slate-900/60 dark:to-slate-950">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-teal-500/10 dark:bg-teal-400/5 blur-[120px] pointer-events-none rounded-full" />
-
+    <section className="relative overflow-hidden border-b border-slate-200/70 bg-[#f7fbfb] pt-10 pb-16 dark:border-slate-800 dark:bg-slate-950 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center min-h-[75dvh]">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left column */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 20 }}
@@ -22,33 +18,39 @@ export default function Banner() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 flex flex-col justify-center"
           >
+            <div className="mb-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">
+              <span className="h-px w-8 bg-teal-500" />
+              Care that fits your day
+            </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-6">
-              Precision Healthcare,{' '}
-              <span className="text-teal-600 dark:text-teal-400">
-                Scheduled in Seconds.
-              </span>
+              Find the right doctor.{' '}<span className="text-teal-600 dark:text-teal-400">Book with confidence.</span>
             </h1>
 
             {/* Subtext */}
             <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mb-8">
-              Book verified doctors, manage appointments, and get prescriptions in one place.
+              A calmer way to book verified care, keep your appointments organised, and stay close to your treatment plan.
             </p>
 
-            {/* CTA buttons */}
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/find-doctors"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold shadow-lg shadow-teal-600/25 active:scale-[0.98] transition-all"
-              >
-                <span>Find a Doctor</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold border border-slate-200 dark:border-slate-700 active:scale-[0.98] transition-all"
-              >
-                <span>How It Works</span>
-              </Link>
+            <form action="/find-doctors" className="mt-2 flex max-w-2xl flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_16px_45px_-25px_rgba(15,118,110,0.45)] dark:border-slate-800 dark:bg-slate-900 sm:flex-row">
+              <label className="flex min-h-12 flex-1 items-center gap-3 rounded-xl px-3 text-slate-500 dark:text-slate-400">
+                <MagnifyingGlass className="h-5 w-5 shrink-0 text-teal-600" />
+                <span className="sr-only">Search doctors</span>
+                <input name="search" placeholder="Search by doctor or specialty" className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white" />
+              </label>
+              <label className="flex min-h-12 items-center gap-2 border-t border-slate-100 px-3 text-sm text-slate-500 dark:border-slate-800 sm:border-l sm:border-t-0">
+                <MapPin className="h-4 w-4 text-teal-600" />
+                <span className="sr-only">Location</span>
+                <select name="location" defaultValue="Dhaka" className="bg-transparent text-sm font-medium text-slate-700 outline-none dark:text-slate-200">
+                  <option>Dhaka</option><option>Chattogram</option><option>Sylhet</option>
+                </select>
+              </label>
+              <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-teal-800">
+                Search <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-emerald-600" /> Verified clinicians</span>
+              <span className="inline-flex items-center gap-1.5"><CalendarCheck className="h-4 w-4 text-teal-600" /> Clear appointment times</span>
             </div>
           </motion.div>
 
@@ -60,7 +62,7 @@ export default function Banner() {
             className="lg:col-span-5 relative"
           >
             {/* Main Interactive Card */}
-            <div className="relative rounded-3xl p-6 sm:p-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 shadow-2xl shadow-teal-900/10 dark:shadow-black/40">
+            <div className="relative rounded-[2rem] border border-slate-200 bg-white p-5 shadow-[0_24px_70px_-35px_rgba(15,23,42,0.4)] dark:border-slate-800 dark:bg-slate-900 sm:p-7">
               <div className="flex items-center justify-between pb-6 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center">
